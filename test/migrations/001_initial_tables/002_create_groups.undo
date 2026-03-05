@@ -1,0 +1,3 @@
+-- WARNING This will permanently drop the groups table and all data within it.
+
+DROP TABLE IF EXISTS groups;

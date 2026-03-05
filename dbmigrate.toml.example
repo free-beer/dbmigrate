@@ -1,0 +1,65 @@
+# dbmigrate.toml - Example configuration file
+#
+# CLI arguments always take precedence over values set here.
+# This file is loaded automatically from the current working directory
+# if not specified via --config.
+
+# Path to the folder containing migration sub-folders.
+folder = "./migrations"
+
+# Path to the SQL CLI tool to use for execution.
+# Examples:
+#   PostgreSQL: "/usr/bin/psql"
+#   MySQL:      "/usr/bin/mysql"
+#   SQL Server: "/opt/mssql-tools/bin/sqlcmd"
+tool = "/usr/bin/psql"
+
+# Additional arguments passed to the CLI tool.
+# One argument may contain {script} as a placeholder for the generated SQL file path.
+# If no argument contains {script}, the script path is appended as the last argument.
+#
+# SQL string concatenation operator used when querying the db_version table.
+# Defaults to '||' (standard SQL — PostgreSQL, SQLite, Oracle).
+# Use '+' for SQL Server.
+# Use 'CONCAT' for MySQL (which treats '||' as logical OR by default).
+# concat_operator = "||"
+
+# Environment variables to set when invoking the SQL CLI tool.
+# Specified as NAME=VALUE strings. Useful for passing credentials without
+# embedding them in tool_args. For example, psql reads PGPASSWORD to avoid
+# interactive password prompts.
+# env_vars = [
+#     "PGPASSWORD=secret",
+#     "PGCONNECT_TIMEOUT=10",
+# ]
+#
+# PostgreSQL example (psql):
+tool_args = [
+    "--host=localhost",
+    "--port=5432",
+    "--username=myuser",
+    "--dbname=mydb",
+    "--file={script}",
+    "--no-password",
+]
+
+# MySQL example (uncomment to use):
+# tool = "/usr/bin/mysql"
+# tool_args = [
+#     "--host=localhost",
+#     "--port=3306",
+#     "--user=myuser",
+#     "--password=mypassword",
+#     "--database=mydb",
+#     "--execute=source {script}",
+# ]
+
+# SQL Server example (uncomment to use):
+# tool = "/opt/mssql-tools/bin/sqlcmd"
+# tool_args = [
+#     "-S", "localhost",
+#     "-U", "sa",
+#     "-P", "MyPassword",
+#     "-d", "mydb",
+#     "-i", "{script}",
+# ]

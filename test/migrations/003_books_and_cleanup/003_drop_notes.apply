@@ -1,0 +1,4 @@
+-- WARNING This permanently drops the notes table and all data within it.
+-- Ensure any application features depending on this table have been decommissioned first.
+
+DROP TABLE IF EXISTS notes;

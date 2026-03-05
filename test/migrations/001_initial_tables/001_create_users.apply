@@ -1,0 +1,11 @@
+-- Creates the users table for recording user details.
+
+CREATE TABLE users (
+    id         BIGINT       GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    username   VARCHAR(100) NOT NULL,
+    email      VARCHAR(255) NOT NULL,
+    created_at TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    CONSTRAINT users_username_unique UNIQUE (username),
+    CONSTRAINT users_email_unique    UNIQUE (email)
+);

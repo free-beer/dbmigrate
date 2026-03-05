@@ -1,0 +1,3 @@
+-- WARNING This will permanently drop the group_users table and all data within it.
+
+DROP TABLE IF EXISTS group_users;

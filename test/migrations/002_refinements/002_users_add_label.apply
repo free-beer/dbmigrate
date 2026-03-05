@@ -1,0 +1,4 @@
+-- Adds a label field to the users table for short display annotations.
+
+ALTER TABLE users
+    ADD COLUMN label VARCHAR(100);

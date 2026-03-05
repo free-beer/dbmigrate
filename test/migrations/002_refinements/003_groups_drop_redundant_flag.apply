@@ -1,0 +1,5 @@
+-- WARNING This permanently removes the redundant_flag column from the groups table.
+-- Ensure no application code references this column before applying.
+
+ALTER TABLE groups
+    DROP COLUMN IF EXISTS redundant_flag;

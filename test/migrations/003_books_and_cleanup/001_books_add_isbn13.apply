@@ -1,0 +1,5 @@
+-- Adds the isbn13 column to the books table.
+-- ISBN-13 values are 13-digit numeric strings, stored as CHAR(13).
+
+ALTER TABLE books
+    ADD COLUMN isbn13 CHAR(13);

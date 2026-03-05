@@ -1,0 +1,4 @@
+-- Adds a unique index to group_users to prevent duplicate group/user combinations.
+
+CREATE UNIQUE INDEX group_users_group_id_user_id_unique
+    ON group_users (group_id, user_id);

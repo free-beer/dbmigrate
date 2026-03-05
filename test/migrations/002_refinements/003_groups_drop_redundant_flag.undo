@@ -1,0 +1,5 @@
+-- Restores the redundant_flag column to the groups table.
+-- Note: previously held data cannot be recovered.
+
+ALTER TABLE groups
+    ADD COLUMN redundant_flag VARCHAR(50);

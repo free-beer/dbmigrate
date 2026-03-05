@@ -1,0 +1,4 @@
+-- WARNING This will permanently drop the label column from the users table and any data it contains.
+
+ALTER TABLE users
+    DROP COLUMN IF EXISTS label;

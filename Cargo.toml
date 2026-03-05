@@ -1,0 +1,34 @@
+[package]
+name = "dbmigrate"
+version = "0.1.0"
+edition = "2021"
+description = "A database migration tool that shells out to a configurable SQL CLI"
+
+[[bin]]
+name = "dbmigrate"
+path = "src/main.rs"
+
+[dependencies]
+# CLI argument parsing
+clap = { version = "4", features = ["derive"] }
+
+# TOML config file parsing
+toml = "0.8"
+serde = { version = "1", features = ["derive"] }
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Logging / output
+log = "0.4"
+env_logger = "0.11"
+
+# Date/time for db_version timestamps
+chrono = { version = "0.4", features = ["serde"] }
+
+# Temp file management
+tempfile = "3"
+
+# Regular expressions (used for parsing db_version query output)
+regex = "1"

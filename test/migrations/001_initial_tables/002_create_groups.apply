@@ -1,0 +1,13 @@
+-- Creates the groups table. Groups are owned by a user and have a name and description.
+-- Note: the column 'redundant_flag' is a placeholder that will be removed in a later version.
+
+CREATE TABLE groups (
+    id             BIGINT        GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name           VARCHAR(150)  NOT NULL,
+    description    TEXT,
+    redundant_flag VARCHAR(50),
+    owner_id       BIGINT        NOT NULL REFERENCES users (id) ON DELETE RESTRICT,
+    created_at     TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+    updated_at     TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+    CONSTRAINT groups_name_unique UNIQUE (name)
+);

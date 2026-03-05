@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS group_users_group_id_user_id_unique;

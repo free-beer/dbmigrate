@@ -1,0 +1,4 @@
+-- WARNING This will permanently drop the isbn13 column from the books table and any data it contains.
+
+ALTER TABLE books
+    DROP COLUMN IF EXISTS isbn13;

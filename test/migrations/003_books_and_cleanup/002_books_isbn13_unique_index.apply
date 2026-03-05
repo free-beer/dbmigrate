@@ -1,0 +1,7 @@
+-- Adds a unique index on the isbn13 column of the books table.
+-- NULLs are permitted (books without a known ISBN), and NULL values do not
+-- conflict with each other under standard SQL NULL semantics in PostgreSQL.
+
+CREATE UNIQUE INDEX books_isbn13_unique
+    ON books (isbn13)
+    WHERE isbn13 IS NOT NULL;
